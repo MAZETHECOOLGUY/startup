@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReadSpace - Your Online Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-gray: #2a2a2a;
+            --medium-gray: #3a3a3a;
+            --light-gray: #4a4a4a;
+            --orange: #ff6b35;
+            --orange-hover: #ff8555;
+            --text-light: #e0e0e0;
+            --text-dim: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, var(--medium-gray) 100%);
+            padding: 1.8rem 2rem;
+            box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--orange);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--orange);
+            font-family: 'Arial', sans-serif;
+            text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--orange);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 2rem 2rem 2rem;
+            background: linear-gradient(135deg, var(--medium-gray) 0%, var(--dark-gray) 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--orange);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-button:hover {
+            background-color: var(--orange-hover);
+            transform: translateY(-2px);
+        }
+
+        /* AFTER */
+        .container {
+        max-width: 100%; /* Allows it to fill the screen */
+        width: 100%;
+        margin: 0; 
+        padding-left: 24px;
+        padding-right: 24px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--orange);
+            border-bottom: 3px solid var(--orange);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .featured-section {
+            background-color: var(--medium-gray);
+            padding: 2.5rem 0;
+            margin-bottom: 1rem;
+        }
+
+        .latest-section {
+            margin-bottom: 1rem;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--orange) var(--light-gray);
+        }
+
+        .horizontal-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+
+        .horizontal-scroll::-webkit-scrollbar-thumb {
+            background: var(--orange);
+            border-radius: 10px;
+        }
+
+        .featured-card {
+            min-width: 280px;
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .book-card {
+            background-color: var(--medium-gray);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--medium-gray) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--orange);
+        }
+
+        .featured-card .book-cover {
+            height: 300px;
+        }
+
+        .book-info {
+            padding: 1rem;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .book-author {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .read-button {
+            background-color: var(--orange);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .read-button:hover {
+            background-color: var(--orange-hover);
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--orange);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .reading-interface {
+            display: none;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .reading-interface.active {
+            display: block;
+        }
+
+        .back-button {
+            background-color: var(--light-gray);
+            color: var(--text-light);
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            font-family: 'Arial', sans-serif;
+            transition: background-color 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: var(--orange);
+        }
+
+        .chapter-content {
+            font-size: 1.15rem;
+            line-height: 2;
+            text-align: justify;
+        }
+
+        .chapter-content h2 {
+            color: var(--orange);
+            margin: 2rem 0 1rem 0;
+        }
+
+        .chapter-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        footer {
+            background-color: var(--medium-gray);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+            color: var(--text-dim);
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">ReadSpace</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#library">Library</a></li>
+                <li><a href="#genres">Genres</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="homepage">
+        <section class="hero">
+            <h1>Discover Your Next Great Read</h1>
+            <p>Thousands of books at your fingertips. Start reading today.</p>
+            <button class="cta-button" onclick="scrollToLibrary()">Explore Library</button>
+        </section>
+
+        <!-- Featured Section -->
+        <div class="featured-section">
+            <div class="container">
+                <h2 class="section-title">Featured Books</h2>
+                <div class="horizontal-scroll">
+                    <div class="featured-card">
+                        <div class="book-cover">⭐</div>
+                        <div class="book-info">
+                            <span class="badge">FEATURED</span>
+                            <h3 class="book-title">The Eternal Quest</h3>
+                            <p class="book-author">by Marcus Alexander</p>
+                            <button class="read-button" onclick="openBook('The Eternal Quest', 'Marcus Alexander')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">🌟</div>
+                        <div class="book-info">
+                            <span class="badge">FEATURED</span>
+                            <h3 class="book-title">Shadows & Light</h3>
+                            <p class="book-author">by Diana Stone</p>
+                            <button class="read-button" onclick="openBook('Shadows & Light', 'Diana Stone')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">💫</div>
+                        <div class="book-info">
+                            <span class="badge">FEATURED</span>
+                            <h3 class="book-title">Beyond The Horizon</h3>
+                            <p class="book-author">by Robert Hayes</p>
+                            <button class="read-button" onclick="openBook('Beyond The Horizon', 'Robert Hayes')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">✨</div>
+                        <div class="book-info">
+                            <span class="badge">FEATURED</span>
+                            <h3 class="book-title">Crimson Valley</h3>
+                            <p class="book-author">by Victoria Reed</p>
+                            <button class="read-button" onclick="openBook('Crimson Valley', 'Victoria Reed')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">🔥</div>
+                        <div class="book-info">
+                            <span class="badge">FEATURED</span>
+                            <h3 class="book-title">The Phoenix Code</h3>
+                            <p class="book-author">by Nathan Black</p>
+                            <button class="read-button" onclick="openBook('The Phoenix Code', 'Nathan Black')">Read Now</button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Latest Section -->
+        <div class="latest-section">
+            <div class="container">
+                <h2 class="section-title">Latest Releases</h2>
+                <div class="horizontal-scroll">
+                    <div class="featured-card">
+                        <div class="book-cover">🆕</div>
+                        <div class="book-info">
+                            <span class="badge">NEW</span>
+                            <h3 class="book-title">Tomorrow's Echo</h3>
+                            <p class="book-author">by Amanda Cross</p>
+                            <button class="read-button" onclick="openBook('Tomorrow\'s Echo', 'Amanda Cross')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">📰</div>
+                        <div class="book-info">
+                            <span class="badge">NEW</span>
+                            <h3 class="book-title">Winter's Tale</h3>
+                            <p class="book-author">by Christopher North</p>
+                            <button class="read-button" onclick="openBook('Winter\'s Tale', 'Christopher North')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">🎯</div>
+                        <div class="book-info">
+                            <span class="badge">NEW</span>
+                            <h3 class="book-title">The Last Cipher</h3>
+                            <p class="book-author">by Julia Martinez</p>
+                            <button class="read-button" onclick="openBook('The Last Cipher', 'Julia Martinez')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">🌙</div>
+                        <div class="book-info">
+                            <span class="badge">NEW</span>
+                            <h3 class="book-title">Moonlight Serenade</h3>
+                            <p class="book-author">by Emily Rivers</p>
+                            <button class="read-button" onclick="openBook('Moonlight Serenade', 'Emily Rivers')">Read Now</button>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="book-cover">⚡</div>
+                        <div class="book-info">
+                            <span class="badge">NEW</span>
+                            <h3 class="book-title">Electric Dreams</h3>
+                            <p class="book-author">by David Storm</p>
+                            <button class="read-button" onclick="openBook('Electric Dreams', 'David Storm')">Read Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Books -->
+        <div class="container" id="library">
+            <h2 class="section-title">Popular Books</h2>
+            <div class="books-grid">
+                <div class="book-card">
+                    <div class="book-cover">📚</div>
+                    <div class="book-info">
+                        <h3 class="book-title">The Silent Echo</h3>
+                        <p class="book-author">by Sarah Mitchell</p>
+                        <button class="read-button" onclick="openBook('The Silent Echo', 'Sarah Mitchell')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">📖</div>
+                    <div class="book-info">
+                        <h3 class="book-title">Midnight Chronicles</h3>
+                        <p class="book-author">by James Cooper</p>
+                        <button class="read-button" onclick="openBook('Midnight Chronicles', 'James Cooper')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">📕</div>
+                    <div class="book-info">
+                        <h3 class="book-title">Whispers of Tomorrow</h3>
+                        <p class="book-author">by Elena Rodriguez</p>
+                        <button class="read-button" onclick="openBook('Whispers of Tomorrow', 'Elena Rodriguez')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">📗</div>
+                    <div class="book-info">
+                        <h3 class="book-title">The Last Garden</h3>
+                        <p class="book-author">by Michael Green</p>
+                        <button class="read-button" onclick="openBook('The Last Garden', 'Michael Green')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">📘</div>
+                    <div class="book-info">
+                        <h3 class="book-title">Ocean's Memory</h3>
+                        <p class="book-author">by Lisa Waters</p>
+                        <button class="read-button" onclick="openBook('Ocean\'s Memory', 'Lisa Waters')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">📙</div>
+                    <div class="book-info">
+                        <h3 class="book-title">Digital Dreams</h3>
+                        <p class="book-author">by Alex Chen</p>
+                        <button class="read-button" onclick="openBook('Digital Dreams', 'Alex Chen')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">🎭</div>
+                    <div class="book-info">
+                        <h3 class="book-title">Masquerade</h3>
+                        <p class="book-author">by Isabella Rose</p>
+                        <button class="read-button" onclick="openBook('Masquerade', 'Isabella Rose')">Read Now</button>
+                    </div>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover">🗝️</div>
+                    <div class="book-info">
+                        <h3 class="book-title">The Golden Key</h3>
+                        <p class="book-author">by Thomas Wright</p>
+                        <button class="read-button" onclick="openBook('The Golden Key', 'Thomas Wright')">Read Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="reading-interface" id="reader">
+        <button class="back-button" onclick="closeBook()">← Back to Library</button>
+        <div class="chapter-content">
+            <h1 id="bookTitle"></h1>
+            <p style="color: var(--text-dim); margin-bottom: 2rem;" id="bookAuthor"></p>
+            
+            <h2>Chapter 1: The Beginning</h2>
+            <p>The morning sun filtered through the curtains, casting long shadows across the wooden floor. Emma sat by the window, her fingers tracing the edges of an old photograph she'd found in her grandmother's attic the day before.</p>
+            
+            <p>It was a picture of a place she'd never seen, yet somehow felt familiar. The landscape was dotted with ancient oak trees, their branches reaching toward a sky that seemed to hold secrets from another time. In the distance, a small cottage stood alone, its stone walls weathered by countless seasons.</p>
+            
+            <p>"Where is this place?" she whispered to herself, turning the photograph over to find faded handwriting on the back: "Home. 1952."</p>
+            
+            <p>The discovery had stirred something within her, a curiosity that refused to be silenced. Her grandmother had passed away three months ago, leaving behind a lifetime of stories untold and mysteries unsolved. This photograph felt like the beginning of something important, a thread that, if followed, might lead her to understand the woman who had raised her.</p>
+            
+            <h2>Chapter 2: The Journey</h2>
+            <p>Two weeks later, Emma found herself driving down a narrow country road, the photograph resting on the passenger seat beside her. She had spent days researching, following leads, and piecing together fragments of information until she'd finally located the place in the picture.</p>
+            
+            <p>The landscape gradually transformed as she drove deeper into the countryside. Modern buildings gave way to rolling hills and forests that seemed untouched by time. Her heart beat faster with each mile, anticipation building like a crescendo.</p>
+            
+            <p>When she finally saw it—the cottage from the photograph—she had to pull over and catch her breath. It was real. After all this time, all the doubts, it was actually real.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 ReadSpace. Your gateway to infinite stories.</p>
+    </footer>
+
+    <script>
+        function scrollToLibrary() {
+            document.getElementById('library').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openBook(title, author) {
+            document.getElementById('homepage').style.display = 'none';
+            document.getElementById('reader').classList.add('active');
+            document.getElementById('bookTitle').textContent = title;
+            document.getElementById('bookAuthor').textContent = 'by ' + author;
+            window.scrollTo(0, 0);
+        }
+
+        function closeBook() {
+            document.getElementById('reader').classList.remove('active');
+            document.getElementById('homepage').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
